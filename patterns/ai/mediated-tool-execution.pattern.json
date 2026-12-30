@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Requests work and confirms consequential actions."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Requests work and confirms consequential actions."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Orchestrator"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Orchestrator"
             },
             "description": {
-              "const": "Runs the model loop within time, call and cost budgets; has no direct tool access."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs the model loop within time, call and cost budgets; has no direct tool access."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Model"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Model"
             },
             "description": {
-              "const": "Proposes tool calls as untrusted data."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Proposes tool calls as untrusted data."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Policy gate"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Policy gate"
             },
             "description": {
-              "const": "Validates arguments, authorizes the user and requires confirmation before dispatch."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Validates arguments, authorizes the user and requires confirmation before dispatch."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Read tool"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read tool"
             },
             "description": {
-              "const": "Returns data without side effects, using read-only permissions."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Returns data without side effects, using read-only permissions."
             }
           },
           "required": [
@@ -141,10 +161,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Write tool"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Write tool"
             },
             "description": {
-              "const": "Changes records and returns an authoritative transaction reference."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Changes records and returns an authoritative transaction reference."
             }
           },
           "required": [
@@ -169,7 +193,9 @@
               "const": "client-to-orchestrator"
             },
             "description": {
-              "const": "Submit a request and confirm proposed changes"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit a request and confirm proposed changes"
             },
             "relationship-type": {
               "const": {
@@ -198,7 +224,9 @@
               "const": "orchestrator-to-model"
             },
             "description": {
-              "const": "Request the next step"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request the next step"
             },
             "relationship-type": {
               "const": {
@@ -227,7 +255,9 @@
               "const": "orchestrator-to-policy-gate"
             },
             "description": {
-              "const": "Submit a proposed tool call with the user identity"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit a proposed tool call with the user identity"
             },
             "relationship-type": {
               "const": {
@@ -256,7 +286,9 @@
               "const": "policy-gate-to-read-tool"
             },
             "description": {
-              "const": "Dispatch an authorized read"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dispatch an authorized read"
             },
             "relationship-type": {
               "const": {
@@ -285,7 +317,9 @@
               "const": "policy-gate-to-write-tool"
             },
             "description": {
-              "const": "Dispatch an authorized and confirmed change"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dispatch an authorized and confirmed change"
             },
             "relationship-type": {
               "const": {

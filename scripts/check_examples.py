@@ -19,9 +19,11 @@ def read(path):
 
 
 def sample(schema):
-    """Build a minimal instance from the constants and types used in this catalog."""
+    """Build a minimal instance from the constants, defaults and types used in this catalog."""
     if "const" in schema:
         return deepcopy(schema["const"])
+    if "default" in schema:
+        return deepcopy(schema["default"])
     if "prefixItems" in schema:
         return [sample(item) for item in schema["prefixItems"]]
     if "properties" in schema:
@@ -74,6 +76,12 @@ def check_patterns(validator):
             connected.update(pair)
         if connected != set(nodes):
             raise ValueError(f"{path.name} has unknown or unconnected roles")
+        renamed = deepcopy(model)
+        for item in renamed["nodes"] + renamed["relationships"]:
+            item.update({key: "Renamed" for key in ("name", "description") if key in item})
+        rule.validate(renamed)
+        retyped = deepcopy(model)
+        retyped["nodes"][0]["node-type"] = "network"
         redirected = deepcopy(model)
         redirected["relationships"][0]["relationship-type"]["connects"]["destination"]["node"] = "other"
         require_rejection(rule, {
@@ -81,6 +89,7 @@ def check_patterns(validator):
             "an extra role": {**model, "nodes": [*model["nodes"], model["nodes"][0]]},
             "a missing connection": {**model, "relationships": model["relationships"][:-1]},
             "a redirected connection": redirected,
+            "a changed type": retyped,
         }, path.name)
     return len(paths)
 

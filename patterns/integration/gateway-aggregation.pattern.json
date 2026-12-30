@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Requests one combined view in a single call."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Requests one combined view in a single call."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Aggregator"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Aggregator"
             },
             "description": {
-              "const": "Calls the services within a deadline, merges results and applies the partial-result policy."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Calls the services within a deadline, merges results and applies the partial-result policy."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Service A"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Service A"
             },
             "description": {
-              "const": "Provides the first part of the combined view."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Provides the first part of the combined view."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Service B"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Service B"
             },
             "description": {
-              "const": "Provides the second part of the combined view."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Provides the second part of the combined view."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "client-to-aggregator"
             },
             "description": {
-              "const": "Request a combined view"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request a combined view"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "aggregator-to-service-a"
             },
             "description": {
-              "const": "Fetch the first part"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fetch the first part"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "aggregator-to-service-b"
             },
             "description": {
-              "const": "Fetch the second part"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fetch the second part"
             },
             "relationship-type": {
               "const": {

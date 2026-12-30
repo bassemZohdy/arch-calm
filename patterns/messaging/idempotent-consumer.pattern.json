@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Broker"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Broker"
             },
             "description": {
-              "const": "Delivers each message at least once with a stable identity."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Delivers each message at least once with a stable identity."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Consumer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Consumer"
             },
             "description": {
-              "const": "Skips messages whose identity is already recorded."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Skips messages whose identity is already recorded."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "database"
             },
             "name": {
-              "const": "State and inbox"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "State and inbox"
             },
             "description": {
-              "const": "Holds business state and processed message identities in one transactional store."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds business state and processed message identities in one transactional store."
             }
           },
           "required": [
@@ -97,7 +109,9 @@
               "const": "broker-to-consumer"
             },
             "description": {
-              "const": "Deliver a message, possibly more than once"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Deliver a message, possibly more than once"
             },
             "relationship-type": {
               "const": {
@@ -126,7 +140,9 @@
               "const": "consumer-to-state-and-inbox"
             },
             "description": {
-              "const": "Record the message identity and its effect atomically"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Record the message identity and its effect atomically"
             },
             "relationship-type": {
               "const": {

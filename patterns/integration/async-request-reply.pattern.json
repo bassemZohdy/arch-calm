@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Submits work, then polls using the returned operation reference."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submits work, then polls using the returned operation reference."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Api"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Api"
             },
             "description": {
-              "const": "Validates and accepts work and reports operation status."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Validates and accepts work and reports operation status."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Queue"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Queue"
             },
             "description": {
-              "const": "Holds accepted jobs until a worker claims them."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds accepted jobs until a worker claims them."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Worker"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Worker"
             },
             "description": {
-              "const": "Runs jobs and records progress and the terminal outcome."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs jobs and records progress and the terminal outcome."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Status"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Status"
             },
             "description": {
-              "const": "Stores operation state, results and expiry."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Stores operation state, results and expiry."
             }
           },
           "required": [
@@ -145,7 +165,9 @@
               "const": "client-to-api"
             },
             "description": {
-              "const": "Submit work and poll using the operation reference"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit work and poll using the operation reference"
             },
             "relationship-type": {
               "const": {
@@ -174,7 +196,9 @@
               "const": "api-to-queue"
             },
             "description": {
-              "const": "Enqueue the accepted job"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Enqueue the accepted job"
             },
             "relationship-type": {
               "const": {
@@ -203,7 +227,9 @@
               "const": "worker-to-queue"
             },
             "description": {
-              "const": "Claim a job"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Claim a job"
             },
             "relationship-type": {
               "const": {
@@ -232,7 +258,9 @@
               "const": "worker-to-status"
             },
             "description": {
-              "const": "Record progress and terminal outcome"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Record progress and terminal outcome"
             },
             "relationship-type": {
               "const": {
@@ -261,7 +289,9 @@
               "const": "api-to-status"
             },
             "description": {
-              "const": "Read operation status"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read operation status"
             },
             "relationship-type": {
               "const": {

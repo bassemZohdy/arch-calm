@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
             },
             "description": {
-              "const": "Calls models only through the gateway and holds no provider credentials."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Calls models only through the gateway and holds no provider credentials."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Gateway"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Gateway"
             },
             "description": {
-              "const": "Applies endpoint approval, budgets, routing and usage records."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Applies endpoint approval, budgets, routing and usage records."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Primary model"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Primary model"
             },
             "description": {
-              "const": "Is the approved default model endpoint."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the approved default model endpoint."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Fallback model"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fallback model"
             },
             "description": {
-              "const": "Is an approved alternative held to the same data restrictions."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is an approved alternative held to the same data restrictions."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "application-to-gateway"
             },
             "description": {
-              "const": "Request inference with the workload identity"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request inference with the workload identity"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "gateway-to-primary-model"
             },
             "description": {
-              "const": "Forward requests within limits"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Forward requests within limits"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "gateway-to-fallback-model"
             },
             "description": {
-              "const": "Forward requests when the primary is unavailable"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Forward requests when the primary is unavailable"
             },
             "relationship-type": {
               "const": {

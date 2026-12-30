@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Orchestrator"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Orchestrator"
             },
             "description": {
-              "const": "Decides the next step or compensation and resumes after interruption."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Decides the next step or compensation and resumes after interruption."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Workflow state"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Workflow state"
             },
             "description": {
-              "const": "Records step outcomes so progress survives a restart."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records step outcomes so progress survives a restart."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Participant A"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Participant A"
             },
             "description": {
-              "const": "Runs the first local transaction and offers its compensation."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs the first local transaction and offers its compensation."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Participant B"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Participant B"
             },
             "description": {
-              "const": "Runs the next local transaction and offers its compensation."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs the next local transaction and offers its compensation."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "orchestrator-to-workflow-state"
             },
             "description": {
-              "const": "Persist step outcomes and recovery progress"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persist step outcomes and recovery progress"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "orchestrator-to-participant-a"
             },
             "description": {
-              "const": "Request the first local transaction or compensation"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request the first local transaction or compensation"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "orchestrator-to-participant-b"
             },
             "description": {
-              "const": "Request the next local transaction or compensation"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request the next local transaction or compensation"
             },
             "relationship-type": {
               "const": {

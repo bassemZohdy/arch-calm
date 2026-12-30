@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Source"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Source"
             },
             "description": {
-              "const": "Supplies raw items with stable identities for reprocessing."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Supplies raw items with stable identities for reprocessing."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Validator"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Validator"
             },
             "description": {
-              "const": "Accepts or rejects items and records the reason for each rejection."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Accepts or rejects items and records the reason for each rejection."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Transformer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Transformer"
             },
             "description": {
-              "const": "Converts accepted items to the output format without depending on other stages."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Converts accepted items to the output format without depending on other stages."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Sink"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Sink"
             },
             "description": {
-              "const": "Stores or forwards results and tolerates repeated delivery."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Stores or forwards results and tolerates repeated delivery."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "source-to-validator"
             },
             "description": {
-              "const": "Submit raw items"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit raw items"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "validator-to-transformer"
             },
             "description": {
-              "const": "Forward accepted items"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Forward accepted items"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "transformer-to-sink"
             },
             "description": {
-              "const": "Deliver transformed items"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Deliver transformed items"
             },
             "relationship-type": {
               "const": {

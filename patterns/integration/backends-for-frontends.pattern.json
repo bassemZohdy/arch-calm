@@ -21,10 +21,14 @@
               "const": "webclient"
             },
             "name": {
-              "const": "Web client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web client"
             },
             "description": {
-              "const": "Uses only the backend built for web needs."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses only the backend built for web needs."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Mobile client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Mobile client"
             },
             "description": {
-              "const": "Uses only the backend built for mobile needs."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses only the backend built for mobile needs."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Web backend"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web backend"
             },
             "description": {
-              "const": "Shapes responses for the web client; contains no shared business rules."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shapes responses for the web client; contains no shared business rules."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Mobile backend"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Mobile backend"
             },
             "description": {
-              "const": "Shapes responses for the mobile client; contains no shared business rules."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shapes responses for the mobile client; contains no shared business rules."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Shared service"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shared service"
             },
             "description": {
-              "const": "Owns the business rules and authorizes every request."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Owns the business rules and authorizes every request."
             }
           },
           "required": [
@@ -145,7 +165,9 @@
               "const": "web-client-to-web-backend"
             },
             "description": {
-              "const": "Request web-specific views"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request web-specific views"
             },
             "relationship-type": {
               "const": {
@@ -174,7 +196,9 @@
               "const": "mobile-client-to-mobile-backend"
             },
             "description": {
-              "const": "Request mobile-specific views"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request mobile-specific views"
             },
             "relationship-type": {
               "const": {
@@ -203,7 +227,9 @@
               "const": "web-backend-to-shared-service"
             },
             "description": {
-              "const": "Use shared business capabilities"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use shared business capabilities"
             },
             "relationship-type": {
               "const": {
@@ -232,7 +258,9 @@
               "const": "mobile-backend-to-shared-service"
             },
             "description": {
-              "const": "Use shared business capabilities"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use shared business capabilities"
             },
             "relationship-type": {
               "const": {

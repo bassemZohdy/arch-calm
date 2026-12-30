@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Producer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Producer"
             },
             "description": {
-              "const": "Stores the payload before sending a message that refers to it."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Stores the payload before sending a message that refers to it."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Payload store"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Payload store"
             },
             "description": {
-              "const": "Holds payloads with access control, integrity checks and expiry."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds payloads with access control, integrity checks and expiry."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Queue"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Queue"
             },
             "description": {
-              "const": "Carries small messages containing only the payload reference."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Carries small messages containing only the payload reference."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Consumer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Consumer"
             },
             "description": {
-              "const": "Retrieves the payload with its own authorization, not by possession of the reference."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Retrieves the payload with its own authorization, not by possession of the reference."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "producer-to-payload-store"
             },
             "description": {
-              "const": "Store the payload"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Store the payload"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "producer-to-queue"
             },
             "description": {
-              "const": "Send the payload reference after the payload is durable"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Send the payload reference after the payload is durable"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "consumer-to-queue"
             },
             "description": {
-              "const": "Receive the payload reference"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Receive the payload reference"
             },
             "relationship-type": {
               "const": {
@@ -208,7 +230,9 @@
               "const": "consumer-to-payload-store"
             },
             "description": {
-              "const": "Retrieve the referenced payload"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Retrieve the referenced payload"
             },
             "relationship-type": {
               "const": {

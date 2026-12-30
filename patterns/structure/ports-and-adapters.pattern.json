@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Driving adapter"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Driving adapter"
             },
             "description": {
-              "const": "Translates an external trigger, such as HTTP or a schedule, into an inbound port call."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Translates an external trigger, such as HTTP or a schedule, into an inbound port call."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application core"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application core"
             },
             "description": {
-              "const": "Holds domain behavior and owns the port definitions; imports no concrete adapter."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds domain behavior and owns the port definitions; imports no concrete adapter."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Storage adapter"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Storage adapter"
             },
             "description": {
-              "const": "Implements the core-owned outbound port for a specific storage technology."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Implements the core-owned outbound port for a specific storage technology."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Records"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records"
             },
             "description": {
-              "const": "Persists domain records through the storage adapter."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persists domain records through the storage adapter."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "driving-adapter-to-application-core"
             },
             "description": {
-              "const": "Invoke an inbound port"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Invoke an inbound port"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "application-core-to-storage-adapter"
             },
             "description": {
-              "const": "Invoke the core-owned outbound port at runtime"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Invoke the core-owned outbound port at runtime"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "storage-adapter-to-records"
             },
             "description": {
-              "const": "Translate persistence operations"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Translate persistence operations"
             },
             "relationship-type": {
               "const": {

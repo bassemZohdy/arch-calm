@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Command handler"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Command handler"
             },
             "description": {
-              "const": "Rebuilds current state from history, validates the command and appends events."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Rebuilds current state from history, validates the command and appends events."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Event store"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Event store"
             },
             "description": {
-              "const": "Is the append-only authoritative history."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the append-only authoritative history."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Projector"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Projector"
             },
             "description": {
-              "const": "Replays events into views without repeating external effects."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Replays events into views without repeating external effects."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "database"
             },
             "name": {
-              "const": "View"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "View"
             },
             "description": {
-              "const": "Holds derived state that can be discarded and rebuilt."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds derived state that can be discarded and rebuilt."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "command-handler-to-event-store"
             },
             "description": {
-              "const": "Load history and append new domain events"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Load history and append new domain events"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "projector-to-event-store"
             },
             "description": {
-              "const": "Replay the authoritative event stream"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Replay the authoritative event stream"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "projector-to-view"
             },
             "description": {
-              "const": "Build replaceable derived state"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Build replaceable derived state"
             },
             "relationship-type": {
               "const": {

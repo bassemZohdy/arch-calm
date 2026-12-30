@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Asks questions on behalf of an authenticated user."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Asks questions on behalf of an authenticated user."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Assistant"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Assistant"
             },
             "description": {
-              "const": "Assembles context from authorized fragments and checks answers before release."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Assembles context from authorized fragments and checks answers before release."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Retriever"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Retriever"
             },
             "description": {
-              "const": "Applies the current permissions of the user to every fragment."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Applies the current permissions of the user to every fragment."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Index"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Index"
             },
             "description": {
-              "const": "Holds fragments with their source revision and access metadata."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds fragments with their source revision and access metadata."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Ingestion"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Ingestion"
             },
             "description": {
-              "const": "Admits approved content and removes withdrawn content."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Admits approved content and removes withdrawn content."
             }
           },
           "required": [
@@ -141,10 +161,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Source"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Source"
             },
             "description": {
-              "const": "Is the authoritative content and permission record."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the authoritative content and permission record."
             }
           },
           "required": [
@@ -165,10 +189,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Model"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Model"
             },
             "description": {
-              "const": "Generates text from the supplied context; holds no authority to grant access."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Generates text from the supplied context; holds no authority to grant access."
             }
           },
           "required": [
@@ -193,7 +221,9 @@
               "const": "client-to-assistant"
             },
             "description": {
-              "const": "Ask a question with the user identity"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Ask a question with the user identity"
             },
             "relationship-type": {
               "const": {
@@ -222,7 +252,9 @@
               "const": "assistant-to-retriever"
             },
             "description": {
-              "const": "Request relevant fragments for the user"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request relevant fragments for the user"
             },
             "relationship-type": {
               "const": {
@@ -251,7 +283,9 @@
               "const": "retriever-to-index"
             },
             "description": {
-              "const": "Search fragments the user may read"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Search fragments the user may read"
             },
             "relationship-type": {
               "const": {
@@ -280,7 +314,9 @@
               "const": "assistant-to-model"
             },
             "description": {
-              "const": "Generate an answer from the selected fragments"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Generate an answer from the selected fragments"
             },
             "relationship-type": {
               "const": {
@@ -309,7 +345,9 @@
               "const": "ingestion-to-source"
             },
             "description": {
-              "const": "Read approved content and permissions"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read approved content and permissions"
             },
             "relationship-type": {
               "const": {
@@ -338,7 +376,9 @@
               "const": "ingestion-to-index"
             },
             "description": {
-              "const": "Add, replace and remove fragments"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Add, replace and remove fragments"
             },
             "relationship-type": {
               "const": {

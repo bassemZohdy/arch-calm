@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Uses the stable entry point throughout the migration."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses the stable entry point throughout the migration."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Facade"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Facade"
             },
             "description": {
-              "const": "Routes each capability to the implementation that currently owns it."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Routes each capability to the implementation that currently owns it."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "system"
             },
             "name": {
-              "const": "Legacy"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Legacy"
             },
             "description": {
-              "const": "Serves capabilities that have not migrated yet and shrinks to retirement."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves capabilities that have not migrated yet and shrinks to retirement."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "system"
             },
             "name": {
-              "const": "Replacement"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Replacement"
             },
             "description": {
-              "const": "Serves migrated capabilities and owns their data."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves migrated capabilities and owns their data."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "client-to-facade"
             },
             "description": {
-              "const": "Use the stable entry point"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use the stable entry point"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "facade-to-legacy"
             },
             "description": {
-              "const": "Route remaining capabilities"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Route remaining capabilities"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "facade-to-replacement"
             },
             "description": {
-              "const": "Route migrated capabilities"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Route migrated capabilities"
             },
             "relationship-type": {
               "const": {

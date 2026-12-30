@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
             },
             "description": {
-              "const": "Client role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Sends commands and queries through separate paths."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Command handler"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Command handler"
             },
             "description": {
-              "const": "Command handler role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Validates commands and enforces business invariants."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Write store"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Write store"
             },
             "description": {
-              "const": "Write store role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the authoritative state."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Projector"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Projector"
             },
             "description": {
-              "const": "Projector role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Derives the read model from committed changes and can rebuild it."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Read store"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read store"
             },
             "description": {
-              "const": "Read store role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds a query-optimized, eventually consistent copy."
             }
           },
           "required": [
@@ -141,10 +161,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Query handler"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Query handler"
             },
             "description": {
-              "const": "Query handler role in the CQRS pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves views without changing state."
             }
           },
           "required": [
@@ -169,7 +193,9 @@
               "const": "client-to-command-handler"
             },
             "description": {
-              "const": "Submit a state change"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit a state change"
             },
             "relationship-type": {
               "const": {
@@ -198,7 +224,9 @@
               "const": "command-handler-to-write-store"
             },
             "description": {
-              "const": "Persist authoritative changes"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persist authoritative changes"
             },
             "relationship-type": {
               "const": {
@@ -227,7 +255,9 @@
               "const": "projector-to-write-store"
             },
             "description": {
-              "const": "Read committed changes"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read committed changes"
             },
             "relationship-type": {
               "const": {
@@ -256,7 +286,9 @@
               "const": "projector-to-read-store"
             },
             "description": {
-              "const": "Update the query projection"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Update the query projection"
             },
             "relationship-type": {
               "const": {
@@ -285,7 +317,9 @@
               "const": "client-to-query-handler"
             },
             "description": {
-              "const": "Request a view"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request a view"
             },
             "relationship-type": {
               "const": {
@@ -314,7 +348,9 @@
               "const": "query-handler-to-read-store"
             },
             "description": {
-              "const": "Serve projected data"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serve projected data"
             },
             "relationship-type": {
               "const": {

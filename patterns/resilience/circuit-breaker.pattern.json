@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Caller"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Caller"
             },
             "description": {
-              "const": "Caller role in the Circuit breaker pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Handles fast rejection with an agreed fallback or error."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Breaker"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Breaker"
             },
             "description": {
-              "const": "Breaker role in the Circuit breaker pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Tracks failures and blocks calls while the circuit is open; may be in-process."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dependency"
             },
             "description": {
-              "const": "Dependency role in the Circuit breaker pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Can fail persistently and needs room to recover."
             }
           },
           "required": [
@@ -97,7 +109,9 @@
               "const": "caller-to-breaker"
             },
             "description": {
-              "const": "Check the dependency-specific circuit before dispatch"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Check the dependency-specific circuit before dispatch"
             },
             "relationship-type": {
               "const": {
@@ -126,7 +140,9 @@
               "const": "breaker-to-dependency"
             },
             "description": {
-              "const": "Permit calls when closed and limited probes when half-open"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Permit calls when closed and limited probes when half-open"
             },
             "relationship-type": {
               "const": {

@@ -3,6 +3,7 @@
   "$id": "ops-005.requirement.json",
   "title": "Configuration drift",
   "description": "Detect and resolve departures from approved runtime configuration.",
+  "$comment": "NIST CM-6: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

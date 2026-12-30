@@ -3,6 +3,7 @@
   "$id": "sec-004.requirement.json",
   "title": "Operation-level permissions",
   "description": "Authorize read, create, update, submit, cancel and delete independently where supported.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/; NIST AC-3, AC-6: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

@@ -3,6 +3,7 @@
   "$id": "sec-009.requirement.json",
   "title": "Transaction confirmation",
   "description": "Require explicit user confirmation immediately before creating, changing, submitting, cancelling or deleting business data.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
   "type": "object",
   "allOf": [
     {

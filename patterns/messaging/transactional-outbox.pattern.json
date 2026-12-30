@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Writer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Writer"
             },
             "description": {
-              "const": "Writer role in the Transactional outbox pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Commits the business change and the event record in one local transaction."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "database"
             },
             "name": {
-              "const": "State and outbox"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "State and outbox"
             },
             "description": {
-              "const": "State and outbox role in the Transactional outbox pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds business state and the pending events in one transactional store."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Relay"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Relay"
             },
             "description": {
-              "const": "Relay role in the Transactional outbox pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Publishes pending events and may repeat one after an interruption."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Broker"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Broker"
             },
             "description": {
-              "const": "Broker role in the Transactional outbox pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Distributes published events to consumers."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "writer-to-state-and-outbox"
             },
             "description": {
-              "const": "Commit business state and publication intent atomically"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Commit business state and publication intent atomically"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "relay-to-state-and-outbox"
             },
             "description": {
-              "const": "Read pending events and track delivery"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read pending events and track delivery"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "relay-to-broker"
             },
             "description": {
-              "const": "Publish committed events with stable identities"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Publish committed events with stable identities"
             },
             "relationship-type": {
               "const": {

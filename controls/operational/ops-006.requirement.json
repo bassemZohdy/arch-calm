@@ -3,6 +3,7 @@
   "$id": "ops-006.requirement.json",
   "title": "Maintenance lifecycle",
   "description": "Keep deployed components within approved support and maintenance windows.",
+  "$comment": "NIST SA-22: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

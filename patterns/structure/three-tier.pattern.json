@@ -21,10 +21,14 @@
               "const": "webclient"
             },
             "name": {
-              "const": "Web client"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web client"
             },
             "description": {
-              "const": "Web client role in the Three-tier pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Presents the interface and calls the application; holds no database access."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
             },
             "description": {
-              "const": "Application role in the Three-tier pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Applies business rules and authorization and is the only caller of the records store."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Records"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records"
             },
             "description": {
-              "const": "Records role in the Three-tier pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persists business records behind the application."
             }
           },
           "required": [
@@ -97,7 +109,9 @@
               "const": "web-client-to-application"
             },
             "description": {
-              "const": "Request business operations"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request business operations"
             },
             "relationship-type": {
               "const": {
@@ -126,7 +140,9 @@
               "const": "application-to-records"
             },
             "description": {
-              "const": "Read and persist business records"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read and persist business records"
             },
             "relationship-type": {
               "const": {

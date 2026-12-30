@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Monitor"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Monitor"
             },
             "description": {
-              "const": "Monitor role in the Health endpoint monitoring pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Probes the application and changes routing or requests a restart."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
             },
             "description": {
-              "const": "Application role in the Health endpoint monitoring pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Reports readiness and liveness separately without exposing diagnostics."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dependency"
             },
             "description": {
-              "const": "Dependency role in the Health endpoint monitoring pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Affects readiness, not liveness, when unavailable."
             }
           },
           "required": [
@@ -97,7 +109,9 @@
               "const": "monitor-to-application"
             },
             "description": {
-              "const": "Probe readiness and liveness independently"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Probe readiness and liveness independently"
             },
             "relationship-type": {
               "const": {
@@ -126,7 +140,9 @@
               "const": "application-to-dependency"
             },
             "description": {
-              "const": "Check essential dependency readiness within a deadline"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Check essential dependency readiness within a deadline"
             },
             "relationship-type": {
               "const": {

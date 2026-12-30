@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
             },
             "description": {
-              "const": "Application role in the Cache-aside pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Reads the cache first, falls back to the origin and populates or invalidates entries."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Cache"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Cache"
             },
             "description": {
-              "const": "Cache role in the Cache-aside pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds disposable copies with bounded staleness."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Origin"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Origin"
             },
             "description": {
-              "const": "Origin role in the Cache-aside pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the authoritative store for the records."
             }
           },
           "required": [
@@ -97,7 +109,9 @@
               "const": "application-to-cache"
             },
             "description": {
-              "const": "Look up values and populate or invalidate cache entries"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Look up values and populate or invalidate cache entries"
             },
             "relationship-type": {
               "const": {
@@ -126,7 +140,9 @@
               "const": "application-to-origin"
             },
             "description": {
-              "const": "Fetch on a miss and persist changes to the authoritative store"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fetch on a miss and persist changes to the authoritative store"
             },
             "relationship-type": {
               "const": {

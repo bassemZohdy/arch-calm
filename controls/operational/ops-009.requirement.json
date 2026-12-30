@@ -3,6 +3,7 @@
   "$id": "ops-009.requirement.json",
   "title": "Disaster recovery",
   "description": "Restore critical journeys within agreed recovery time and data loss limits.",
+  "$comment": "NIST CP-2: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

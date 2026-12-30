@@ -19,9 +19,11 @@ def read(path):
 
 
 def sample(schema):
-    """Build a minimal instance from the constants and types used in this catalog."""
+    """Build a minimal instance from the constants, defaults and types used in this catalog."""
     if "const" in schema:
         return deepcopy(schema["const"])
+    if "default" in schema:
+        return deepcopy(schema["default"])
     if "prefixItems" in schema:
         return [sample(item) for item in schema["prefixItems"]]
     if "properties" in schema:
@@ -74,6 +76,12 @@ def check_patterns(validator):
             connected.update(pair)
         if connected != set(nodes):
             raise ValueError(f"{path.name} has unknown or unconnected roles")
+        renamed = deepcopy(model)
+        for item in renamed["nodes"] + renamed["relationships"]:
+            item.update({key: "Renamed" for key in ("name", "description") if key in item})
+        rule.validate(renamed)
+        retyped = deepcopy(model)
+        retyped["nodes"][0]["node-type"] = "network"
         redirected = deepcopy(model)
         redirected["relationships"][0]["relationship-type"]["connects"]["destination"]["node"] = "other"
         require_rejection(rule, {
@@ -81,8 +89,21 @@ def check_patterns(validator):
             "an extra role": {**model, "nodes": [*model["nodes"], model["nodes"][0]]},
             "a missing connection": {**model, "relationships": model["relationships"][:-1]},
             "a redirected connection": redirected,
+            "a changed type": retyped,
         }, path.name)
     return len(paths)
+
+
+def check_attachments(validator, path, model):
+    """Validate inline control configurations, which the CALM schema leaves open."""
+    count = 0
+    for item in (model, *model["nodes"], *model["relationships"]):
+        for control in item.get("controls", {}).values():
+            for requirement in control["requirements"]:
+                schema = read((path.parent / requirement["requirement-url"]).resolve())
+                validator(schema).validate(requirement["config"])
+                count += 1
+    return count
 
 
 def check(meta):
@@ -98,15 +119,20 @@ def check(meta):
     controls = check_controls(validator)
     patterns = check_patterns(validator)
 
+    models = {path: read(path) for path in sorted(EXAMPLES.glob("examples/*.architecture.json"))}
+    attached = 0
+    for path, model in models.items():
+        validator({"$ref": META + "core.json"}).validate(model)
+        attached += check_attachments(validator, path, model)
+    if not attached:
+        raise ValueError("No example attaches a control")
     architecture = EXAMPLES / "examples/cache-aside.architecture.json"
     flow = EXAMPLES / "examples/cache-miss.flow.json"
-    model = read(architecture)
     journey = read(flow)
-    validator({"$ref": META + "core.json"}).validate(model)
     validator({"$ref": META + "flow.json"}).validate(journey)
     if (flow.parent / journey["architecture-url"]).resolve() != architecture:
         raise ValueError("Flow targets a different architecture")
-    edges = {edge["unique-id"] for edge in model["relationships"]}
+    edges = {edge["unique-id"] for edge in models[architecture]["relationships"]}
     for step in journey["transitions"]:
         if step["relationship-unique-id"] not in edges:
             raise ValueError(f"Unknown transition: {step}")
@@ -116,7 +142,7 @@ def check(meta):
         schema = read(path)
         key, = schema["required"]
         kind = schema["allOf"][0]["$ref"].split("/")[-1]
-        instances = [item for item in model[kind + "s"] if key in item]
+        instances = [item for model in models.values() for item in model[kind + "s"] if key in item]
         if not instances:
             raise ValueError(f"No example for {path.name}")
         rule = validator(schema)
@@ -130,7 +156,8 @@ def check(meta):
         used.add(path)
 
     targets = {
-        architecture: ("architecture", edges | {node["unique-id"] for node in model["nodes"]}),
+        **{path: ("architecture", {item["unique-id"] for item in model["nodes"] + model["relationships"]})
+           for path, model in models.items()},
         flow: ("flow", {journey["unique-id"]}),
     }
     ids = set()
@@ -156,7 +183,7 @@ def check(meta):
     if used != set(STANDARDS.rglob("*.standard.json")):
         raise ValueError("Example coverage does not match the standards catalog")
     print(f"Verified {controls} controls, {patterns} patterns, {len(used)} standards, "
-          f"{len(ids)} decorators and their example targets.")
+          f"{len(ids)} decorators and {attached} attached controls.")
 
 
 if __name__ == "__main__":

@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Caller"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Caller"
             },
             "description": {
-              "const": "Caller role in the Bulkhead pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Assigns each workload to its own pool."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Pool a"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Pool A"
             },
             "description": {
-              "const": "Pool a role in the Bulkhead pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Limits concurrency toward dependency A."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Pool b"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Pool B"
             },
             "description": {
-              "const": "Pool b role in the Bulkhead pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Limits concurrency toward dependency B, independent of pool A."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency a"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dependency A"
             },
             "description": {
-              "const": "Dependency a role in the Bulkhead pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves workload A and may stall."
             }
           },
           "required": [
@@ -117,10 +133,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency b"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dependency B"
             },
             "description": {
-              "const": "Dependency b role in the Bulkhead pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves workload B and must stay reachable when A stalls."
             }
           },
           "required": [
@@ -145,7 +165,9 @@
               "const": "caller-to-pool-a"
             },
             "description": {
-              "const": "Reserve capacity for workload A"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Reserve capacity for workload A"
             },
             "relationship-type": {
               "const": {
@@ -174,7 +196,9 @@
               "const": "caller-to-pool-b"
             },
             "description": {
-              "const": "Reserve independent capacity for workload B"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Reserve independent capacity for workload B"
             },
             "relationship-type": {
               "const": {
@@ -203,7 +227,9 @@
               "const": "pool-a-to-dependency-a"
             },
             "description": {
-              "const": "Execute calls under the first limit"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Execute calls under the first limit"
             },
             "relationship-type": {
               "const": {
@@ -232,7 +258,9 @@
               "const": "pool-b-to-dependency-b"
             },
             "description": {
-              "const": "Execute calls under the second limit"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Execute calls under the second limit"
             },
             "relationship-type": {
               "const": {

@@ -3,6 +3,7 @@
   "$id": "sec-005.requirement.json",
   "title": "Session isolation",
   "description": "Isolate conversation state and delegated access by authenticated user and session.",
+  "$comment": "NIST AC-12, SC-23: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

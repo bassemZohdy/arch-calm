@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Producer"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Producer"
             },
             "description": {
-              "const": "Producer role in the Competing consumers pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submits independent work items."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Queue"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Queue"
             },
             "description": {
-              "const": "Queue role in the Competing consumers pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Gives each item to one worker at a time and redelivers unacknowledged items."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Worker a"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Worker A"
             },
             "description": {
-              "const": "Worker a role in the Competing consumers pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Claims items and acknowledges them only after the effect is durable."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Worker b"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Worker B"
             },
             "description": {
-              "const": "Worker b role in the Competing consumers pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shares the same workload, adding capacity and continuity."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "producer-to-queue"
             },
             "description": {
-              "const": "Submit work items"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit work items"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "worker-a-to-queue"
             },
             "description": {
-              "const": "Claim and acknowledge items from the shared queue"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Claim and acknowledge items from the shared queue"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "worker-b-to-queue"
             },
             "description": {
-              "const": "Compete for items on the same queue"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Compete for items on the same queue"
             },
             "relationship-type": {
               "const": {

@@ -3,6 +3,7 @@
   "$id": "sec-019.requirement.json",
   "title": "Untrusted model inputs",
   "description": "Treat prompts, retrieved data, documents, tool responses and external content as untrusted data, not privileged instructions.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
   "type": "object",
   "allOf": [
     {

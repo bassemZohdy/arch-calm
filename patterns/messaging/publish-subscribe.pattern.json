@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Publisher"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Publisher"
             },
             "description": {
-              "const": "Publisher role in the Publish-subscribe pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Announces facts without knowing the subscribers."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Broker"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Broker"
             },
             "description": {
-              "const": "Broker role in the Publish-subscribe pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Keeps a separate delivery state for each subscription."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Subscriber a"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Subscriber A"
             },
             "description": {
-              "const": "Subscriber a role in the Publish-subscribe pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Processes its own copy at its own pace."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Subscriber b"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Subscriber B"
             },
             "description": {
-              "const": "Subscriber b role in the Publish-subscribe pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Processes an independent copy, unaffected by other subscribers."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "publisher-to-broker"
             },
             "description": {
-              "const": "Publish a fact"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Publish a fact"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "broker-to-subscriber-a"
             },
             "description": {
-              "const": "Deliver a copy to subscription A"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Deliver a copy to subscription A"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "broker-to-subscriber-b"
             },
             "description": {
-              "const": "Deliver a copy to independent subscription B"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Deliver a copy to independent subscription B"
             },
             "relationship-type": {
               "const": {

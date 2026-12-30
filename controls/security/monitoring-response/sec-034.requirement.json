@@ -3,6 +3,7 @@
   "$id": "sec-034.requirement.json",
   "title": "Security monitoring",
   "description": "Forward security-relevant activity to centralized monitoring and alert on abnormal behavior.",
+  "$comment": "NIST SI-4: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

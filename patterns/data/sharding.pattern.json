@@ -21,10 +21,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Application"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
             },
             "description": {
-              "const": "Application role in the Sharding pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Supplies the partition key with every operation."
             }
           },
           "required": [
@@ -45,10 +49,14 @@
               "const": "service"
             },
             "name": {
-              "const": "Shard router"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shard router"
             },
             "description": {
-              "const": "Shard router role in the Sharding pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Maps each key to the shard that owns it, including during rebalancing."
             }
           },
           "required": [
@@ -69,10 +77,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Shard a"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shard A"
             },
             "description": {
-              "const": "Shard a role in the Sharding pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Owns one subset of the keys."
             }
           },
           "required": [
@@ -93,10 +105,14 @@
               "const": "database"
             },
             "name": {
-              "const": "Shard b"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shard B"
             },
             "description": {
-              "const": "Shard b role in the Sharding pattern."
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Owns a separate subset of the keys."
             }
           },
           "required": [
@@ -121,7 +137,9 @@
               "const": "application-to-shard-router"
             },
             "description": {
-              "const": "Supply the partition key"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Supply the partition key"
             },
             "relationship-type": {
               "const": {
@@ -150,7 +168,9 @@
               "const": "shard-router-to-shard-a"
             },
             "description": {
-              "const": "Dispatch keys assigned to shard A"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dispatch keys assigned to shard A"
             },
             "relationship-type": {
               "const": {
@@ -179,7 +199,9 @@
               "const": "shard-router-to-shard-b"
             },
             "description": {
-              "const": "Dispatch keys assigned to shard B"
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dispatch keys assigned to shard B"
             },
             "relationship-type": {
               "const": {

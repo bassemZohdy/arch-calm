@@ -4,15 +4,19 @@
   "private": true,
   "description": "Reusable CALM 1.4 controls, patterns and standards",
   "files": [
+    "controls/README.md",
+    "patterns/README.md",
+    "standards/README.md",
     "controls/**/*.requirement.json",
     "patterns/**/*.pattern.json",
     "standards/**/*.standard.json",
     "priorities.json"
   ],
   "scripts": {
+    "build": "python3 scripts/build_catalog.py",
     "test": "node --test tests/consumer.test.mjs",
-    "verify": "python3 expand.py --check && node --test tests/catalog.test.mjs && node tests/consumer.test.mjs --retain",
-    "verify:examples": "python3 standards/check_examples.py node_modules/@finos/calm-cli/dist/calm/release/1.4/meta"
+    "verify": "python3 scripts/build_catalog.py --check && node --test tests/catalog.test.mjs && node tests/consumer.test.mjs --retain",
+    "verify:examples": "python3 scripts/check_examples.py node_modules/@finos/calm-cli/dist/calm/release/1.4/meta"
   },
   "devDependencies": {
     "@finos/calm-cli": "1.78.0"

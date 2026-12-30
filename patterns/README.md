@@ -1,6 +1,6 @@
 # Architecture pattern catalog
 
-These [FINOS CALM 1.4 patterns](https://calm.finos.org/core-concepts/patterns/) describe small, vendor-neutral reference topologies. Each template represents **one variant**. The IDs below are lookup keys, not priority scores. Select by need, then apply the [control priorities](../README.md#review-priority) to the risks that remain.
+These [FINOS CALM 1.4 patterns](https://calm.finos.org/core-concepts/patterns/) describe small, vendor-neutral reference topologies. Each template represents **one variant**. The IDs below are lookup keys, not priority scores. Select by need, then apply the [control priorities](../controls/README.md#review-priority) to the risks that remain.
 
 ## Selection guide
 
@@ -73,6 +73,6 @@ Validate one matching slice at a time. These are not overlays: a larger architec
 
 ## Adding a pattern
 
-Assign the next unused PAT ID, register a row with context, trade-offs, a behavioral check, control links and a source, and add a uniquely named `.pattern.json` under the appropriate folder. Keep stable identifiers, require both arrays, and reference the CALM 1.4 core node and relationship definitions. Run the three commands above for the new template. Confirm that removing a required role or changing an endpoint fails validation.
+Assign the next unused PAT ID, register a row with context, trade-offs, a behavioral check, control links and a source, and add a uniquely named `.pattern.json` under the appropriate folder. Keep stable identifiers, require both arrays, and reference the CALM 1.4 core node and relationship definitions. Run `npm run build` to refresh the counts, then both [verification commands](../README.md#verifying-a-change). They generate from every template and confirm that removing a role or redirecting an endpoint is rejected.
 
 The [Awesome Software Architecture collection](https://github.com/mehdihadeli/awesome-software-architecture), [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/patterns/) and [FINOS pattern guide](https://calm.finos.org/core-concepts/patterns/) inform this catalog. The specific role counts and example connections are local design choices, not mandates from those sources.

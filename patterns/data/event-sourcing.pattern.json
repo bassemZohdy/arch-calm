@@ -1,0 +1,210 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "event-sourcing.pattern.json",
+  "title": "PAT-016 Event sourcing",
+  "description": "Reconstructing state from business history is essential.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "command-handler"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Command handler"
+            },
+            "description": {
+              "const": "Command handler role in the Event sourcing pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "event-store"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Event store"
+            },
+            "description": {
+              "const": "Event store role in the Event sourcing pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Projector"
+            },
+            "description": {
+              "const": "Projector role in the Event sourcing pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "view"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "View"
+            },
+            "description": {
+              "const": "View role in the Event sourcing pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "command-handler-to-event-store"
+            },
+            "description": {
+              "const": "Load history and append new domain events"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "command-handler"
+                  },
+                  "destination": {
+                    "node": "event-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector-to-event-store"
+            },
+            "description": {
+              "const": "Replay the authoritative event stream"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "projector"
+                  },
+                  "destination": {
+                    "node": "event-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector-to-view"
+            },
+            "description": {
+              "const": "Build replaceable derived state"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "projector"
+                  },
+                  "destination": {
+                    "node": "view"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

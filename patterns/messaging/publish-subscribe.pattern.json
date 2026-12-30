@@ -1,0 +1,210 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "publish-subscribe.pattern.json",
+  "title": "PAT-011 Publish-subscribe",
+  "description": "Several independent subscribers need the same fact.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "publisher"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Publisher"
+            },
+            "description": {
+              "const": "Publisher role in the Publish-subscribe pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Broker"
+            },
+            "description": {
+              "const": "Broker role in the Publish-subscribe pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "subscriber-a"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Subscriber a"
+            },
+            "description": {
+              "const": "Subscriber a role in the Publish-subscribe pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "subscriber-b"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Subscriber b"
+            },
+            "description": {
+              "const": "Subscriber b role in the Publish-subscribe pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "publisher-to-broker"
+            },
+            "description": {
+              "const": "Publish a fact"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "publisher"
+                  },
+                  "destination": {
+                    "node": "broker"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker-to-subscriber-a"
+            },
+            "description": {
+              "const": "Deliver a copy to subscription A"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "broker"
+                  },
+                  "destination": {
+                    "node": "subscriber-a"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker-to-subscriber-b"
+            },
+            "description": {
+              "const": "Deliver a copy to independent subscription B"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "broker"
+                  },
+                  "destination": {
+                    "node": "subscriber-b"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

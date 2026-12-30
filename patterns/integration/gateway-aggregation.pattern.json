@@ -1,0 +1,210 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "gateway-aggregation.pattern.json",
+  "title": "PAT-005 Gateway aggregation",
+  "description": "One client response requires data from multiple APIs.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Client"
+            },
+            "description": {
+              "const": "Client role in the Gateway aggregation pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Aggregator"
+            },
+            "description": {
+              "const": "Aggregator role in the Gateway aggregation pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "service-a"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Service a"
+            },
+            "description": {
+              "const": "Service a role in the Gateway aggregation pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "service-b"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Service b"
+            },
+            "description": {
+              "const": "Service b role in the Gateway aggregation pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client-to-aggregator"
+            },
+            "description": {
+              "const": "Request a combined view"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "client"
+                  },
+                  "destination": {
+                    "node": "aggregator"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator-to-service-a"
+            },
+            "description": {
+              "const": "Fetch the first part"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "aggregator"
+                  },
+                  "destination": {
+                    "node": "service-a"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator-to-service-b"
+            },
+            "description": {
+              "const": "Fetch the second part"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "aggregator"
+                  },
+                  "destination": {
+                    "node": "service-b"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

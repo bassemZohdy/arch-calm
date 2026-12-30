@@ -1,0 +1,157 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "cache-aside.pattern.json",
+  "title": "PAT-014 Cache-aside",
+  "description": "Repeated reads justify caching and bounded staleness is acceptable.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Application"
+            },
+            "description": {
+              "const": "Application role in the Cache-aside pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "cache"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Cache"
+            },
+            "description": {
+              "const": "Cache role in the Cache-aside pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "origin"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Origin"
+            },
+            "description": {
+              "const": "Origin role in the Cache-aside pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-to-cache"
+            },
+            "description": {
+              "const": "Look up values and populate or invalidate cache entries"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application"
+                  },
+                  "destination": {
+                    "node": "cache"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-to-origin"
+            },
+            "description": {
+              "const": "Fetch on a miss and persist changes to the authoritative store"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application"
+                  },
+                  "destination": {
+                    "node": "origin"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

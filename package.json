@@ -1,0 +1,20 @@
+{
+  "name": "calm-common",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable CALM 1.4 controls, patterns and standards",
+  "files": [
+    "controls/**/*.requirement.json",
+    "patterns/**/*.pattern.json",
+    "standards/**/*.standard.json",
+    "priorities.json"
+  ],
+  "scripts": {
+    "test": "node --test tests/consumer.test.mjs",
+    "verify": "python3 expand.py --check && node --test tests/catalog.test.mjs && node tests/consumer.test.mjs --retain",
+    "verify:examples": "python3 standards/check_examples.py node_modules/@finos/calm-cli/dist/calm/release/1.4/meta"
+  },
+  "devDependencies": {
+    "@finos/calm-cli": "1.78.0"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "sharding.pattern.json",
+  "title": "PAT-017 Sharding",
+  "description": "A single store cannot meet measured capacity requirements and a partition key exists.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Application"
+            },
+            "description": {
+              "const": "Application role in the Sharding pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shard-router"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Shard router"
+            },
+            "description": {
+              "const": "Shard router role in the Sharding pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shard-a"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Shard a"
+            },
+            "description": {
+              "const": "Shard a role in the Sharding pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shard-b"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Shard b"
+            },
+            "description": {
+              "const": "Shard b role in the Sharding pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-to-shard-router"
+            },
+            "description": {
+              "const": "Supply the partition key"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application"
+                  },
+                  "destination": {
+                    "node": "shard-router"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shard-router-to-shard-a"
+            },
+            "description": {
+              "const": "Dispatch keys assigned to shard A"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "shard-router"
+                  },
+                  "destination": {
+                    "node": "shard-a"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shard-router-to-shard-b"
+            },
+            "description": {
+              "const": "Dispatch keys assigned to shard B"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "shard-router"
+                  },
+                  "destination": {
+                    "node": "shard-b"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

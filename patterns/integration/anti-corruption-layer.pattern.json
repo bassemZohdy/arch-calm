@@ -1,0 +1,157 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "anti-corruption-layer.pattern.json",
+  "title": "PAT-006 Anti-corruption layer",
+  "description": "An external model conflicts with local business semantics.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Application"
+            },
+            "description": {
+              "const": "Application role in the Anti-corruption layer pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "translator"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Translator"
+            },
+            "description": {
+              "const": "Translator role in the Anti-corruption layer pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "external-system"
+            },
+            "node-type": {
+              "const": "system"
+            },
+            "name": {
+              "const": "External system"
+            },
+            "description": {
+              "const": "External system role in the Anti-corruption layer pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-to-translator"
+            },
+            "description": {
+              "const": "Use the local domain contract"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application"
+                  },
+                  "destination": {
+                    "node": "translator"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "translator-to-external-system"
+            },
+            "description": {
+              "const": "Translate requests and responses across the model boundary"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "translator"
+                  },
+                  "destination": {
+                    "node": "external-system"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

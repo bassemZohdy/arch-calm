@@ -1,0 +1,11 @@
+node_modules/
+/calm-common-*.tgz
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/.github/modernize/.runtime/
+.env
+.env.*
+!.env.example

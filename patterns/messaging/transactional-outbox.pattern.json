@@ -1,0 +1,210 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "transactional-outbox.pattern.json",
+  "title": "PAT-012 Transactional outbox",
+  "description": "A local update and its publication intent must commit together.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "writer"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Writer"
+            },
+            "description": {
+              "const": "Writer role in the Transactional outbox pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "state-and-outbox"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "State and outbox"
+            },
+            "description": {
+              "const": "State and outbox role in the Transactional outbox pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "relay"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Relay"
+            },
+            "description": {
+              "const": "Relay role in the Transactional outbox pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Broker"
+            },
+            "description": {
+              "const": "Broker role in the Transactional outbox pattern."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "writer-to-state-and-outbox"
+            },
+            "description": {
+              "const": "Commit business state and publication intent atomically"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "writer"
+                  },
+                  "destination": {
+                    "node": "state-and-outbox"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "relay-to-state-and-outbox"
+            },
+            "description": {
+              "const": "Read pending events and track delivery"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "relay"
+                  },
+                  "destination": {
+                    "node": "state-and-outbox"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "relay-to-broker"
+            },
+            "description": {
+              "const": "Publish committed events with stable identities"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "relay"
+                  },
+                  "destination": {
+                    "node": "broker"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

@@ -4,9 +4,9 @@ Controls, patterns, standards and decorator schemas for [FINOS CALM 1.4](https:/
 
 | Question | Catalog | What it defines |
 | --- | --- | --- |
-| What connects to what? | [20 patterns](patterns/README.md) | Reusable topologies |
-| What must a design declare? | [20 standards](standards/README.md) | 10 component contracts and 10 decorator payload contracts |
-| What must we demonstrate? | [100 controls](controls/README.md) | Outcomes, priorities and evidence requirements |
+| What connects to what? | [26 patterns](patterns/README.md) | Reusable topologies |
+| What must a design declare? | [22 standards](standards/README.md) | 12 component contracts and 10 decorator payload contracts |
+| What must we demonstrate? | [104 controls](controls/README.md) | Outcomes, priorities and evidence requirements |
 | What changes independently of the design? | [10 decorator examples](decorators/README.md) | External records bound to architecture or flow IDs |
 
 A pattern is a candidate solution, not a requirement or evidence of compliance.
@@ -35,7 +35,7 @@ npm run verify
 This leaves the tested tarball and its SHA-256 checksum in `dist/`. Copy the tarball into the consuming service's `vendor/` directory and run once in that service:
 
 ```sh
-npm install --save-dev --save-exact --ignore-scripts ./vendor/calm-common-0.1.0.tgz @finos/calm-cli@1.78.0
+npm install --save-dev --save-exact --ignore-scripts ./vendor/calm-common-0.2.0.tgz @finos/calm-cli@1.78.0
 ```
 
 Keep the tarball, manifest and lockfile together. In a Docker builder, copy these inputs before `npm ci --include=dev --ignore-scripts`, then copy the service's architecture and its local dependencies before running the commands below. The example expects a service implementing PAT-014; substitute the applicable pattern or omit `-p` for base validation.

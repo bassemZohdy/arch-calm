@@ -24,7 +24,7 @@
               "const": "Orchestrator"
             },
             "description": {
-              "const": "Orchestrator role in the Orchestrated saga pattern."
+              "const": "Decides the next step or compensation and resumes after interruption."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Workflow state"
             },
             "description": {
-              "const": "Workflow state role in the Orchestrated saga pattern."
+              "const": "Records step outcomes so progress survives a restart."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Participant a"
+              "const": "Participant A"
             },
             "description": {
-              "const": "Participant a role in the Orchestrated saga pattern."
+              "const": "Runs the first local transaction and offers its compensation."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Participant b"
+              "const": "Participant B"
             },
             "description": {
-              "const": "Participant b role in the Orchestrated saga pattern."
+              "const": "Runs the next local transaction and offers its compensation."
             }
           },
           "required": [

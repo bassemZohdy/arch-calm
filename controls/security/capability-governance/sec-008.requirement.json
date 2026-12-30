@@ -3,6 +3,7 @@
   "$id": "sec-008.requirement.json",
   "title": "High-risk operations",
   "description": "Disable bulk updates and deletions by default and constrain destructive operations to explicit targets.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
   "type": "object",
   "allOf": [
     {

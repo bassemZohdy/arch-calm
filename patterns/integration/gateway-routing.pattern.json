@@ -24,7 +24,7 @@
               "const": "Client"
             },
             "description": {
-              "const": "Client role in the Gateway routing pattern."
+              "const": "Uses one endpoint without knowing the backend topology."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Gateway"
             },
             "description": {
-              "const": "Gateway role in the Gateway routing pattern."
+              "const": "Selects a backend from the request and applies shared edge policy."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Service a"
+              "const": "Service A"
             },
             "description": {
-              "const": "Service a role in the Gateway routing pattern."
+              "const": "Serves capability A and authorizes requests independently of the gateway."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Service b"
+              "const": "Service B"
             },
             "description": {
-              "const": "Service b role in the Gateway routing pattern."
+              "const": "Serves capability B and authorizes requests independently of the gateway."
             }
           },
           "required": [

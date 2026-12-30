@@ -24,7 +24,7 @@
               "const": "Caller"
             },
             "description": {
-              "const": "Caller role in the Circuit breaker pattern."
+              "const": "Handles fast rejection with an agreed fallback or error."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Breaker"
             },
             "description": {
-              "const": "Breaker role in the Circuit breaker pattern."
+              "const": "Tracks failures and blocks calls while the circuit is open; may be in-process."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Dependency"
             },
             "description": {
-              "const": "Dependency role in the Circuit breaker pattern."
+              "const": "Can fail persistently and needs room to recover."
             }
           },
           "required": [

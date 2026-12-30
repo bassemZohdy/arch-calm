@@ -24,7 +24,7 @@
               "const": "Application"
             },
             "description": {
-              "const": "Application role in the Cache-aside pattern."
+              "const": "Reads the cache first, falls back to the origin and populates or invalidates entries."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Cache"
             },
             "description": {
-              "const": "Cache role in the Cache-aside pattern."
+              "const": "Holds disposable copies with bounded staleness."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Origin"
             },
             "description": {
-              "const": "Origin role in the Cache-aside pattern."
+              "const": "Is the authoritative store for the records."
             }
           },
           "required": [

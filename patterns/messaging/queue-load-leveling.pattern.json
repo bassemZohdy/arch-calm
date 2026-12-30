@@ -24,7 +24,7 @@
               "const": "Producer"
             },
             "description": {
-              "const": "Producer role in the Queue-based load leveling pattern."
+              "const": "Submits work and handles deferral or rejection at saturation."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Queue"
             },
             "description": {
-              "const": "Queue role in the Queue-based load leveling pattern."
+              "const": "Buffers admitted work within a size and age limit."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Worker"
             },
             "description": {
-              "const": "Worker role in the Queue-based load leveling pattern."
+              "const": "Pulls work at a rate the destination can sustain."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Destination"
             },
             "description": {
-              "const": "Destination role in the Queue-based load leveling pattern."
+              "const": "Has limited processing capacity that bursts must not exceed."
             }
           },
           "required": [

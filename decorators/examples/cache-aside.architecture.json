@@ -5,7 +5,7 @@
       "unique-id": "application",
       "node-type": "service",
       "name": "Application",
-      "description": "Application role in the Cache-aside pattern.",
+      "description": "Reads the cache first, falls back to the origin and populates or invalidates entries.",
       "ownership": {
         "team": "example-platform",
         "capability": "catalog-read"
@@ -31,13 +31,13 @@
       "unique-id": "cache",
       "node-type": "database",
       "name": "Cache",
-      "description": "Cache role in the Cache-aside pattern."
+      "description": "Holds disposable copies with bounded staleness."
     },
     {
       "unique-id": "origin",
       "node-type": "database",
       "name": "Origin",
-      "description": "Origin role in the Cache-aside pattern.",
+      "description": "Is the authoritative store for the records.",
       "classification": {
         "classification": "internal",
         "handling-policy": "example:internal-handling"

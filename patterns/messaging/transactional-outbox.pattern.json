@@ -24,7 +24,7 @@
               "const": "Writer"
             },
             "description": {
-              "const": "Writer role in the Transactional outbox pattern."
+              "const": "Commits the business change and the event record in one local transaction."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "State and outbox"
             },
             "description": {
-              "const": "State and outbox role in the Transactional outbox pattern."
+              "const": "Holds business state and the pending events in one transactional store."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Relay"
             },
             "description": {
-              "const": "Relay role in the Transactional outbox pattern."
+              "const": "Publishes pending events and may repeat one after an interruption."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Broker"
             },
             "description": {
-              "const": "Broker role in the Transactional outbox pattern."
+              "const": "Distributes published events to consumers."
             }
           },
           "required": [

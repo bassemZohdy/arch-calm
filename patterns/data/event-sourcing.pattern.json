@@ -24,7 +24,7 @@
               "const": "Command handler"
             },
             "description": {
-              "const": "Command handler role in the Event sourcing pattern."
+              "const": "Rebuilds current state from history, validates the command and appends events."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Event store"
             },
             "description": {
-              "const": "Event store role in the Event sourcing pattern."
+              "const": "Is the append-only authoritative history."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Projector"
             },
             "description": {
-              "const": "Projector role in the Event sourcing pattern."
+              "const": "Replays events into views without repeating external effects."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "View"
             },
             "description": {
-              "const": "View role in the Event sourcing pattern."
+              "const": "Holds derived state that can be discarded and rebuilt."
             }
           },
           "required": [

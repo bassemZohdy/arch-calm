@@ -24,7 +24,7 @@
               "const": "Client"
             },
             "description": {
-              "const": "Client role in the CQRS pattern."
+              "const": "Sends commands and queries through separate paths."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Command handler"
             },
             "description": {
-              "const": "Command handler role in the CQRS pattern."
+              "const": "Validates commands and enforces business invariants."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Write store"
             },
             "description": {
-              "const": "Write store role in the CQRS pattern."
+              "const": "Is the authoritative state."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Projector"
             },
             "description": {
-              "const": "Projector role in the CQRS pattern."
+              "const": "Derives the read model from committed changes and can rebuild it."
             }
           },
           "required": [
@@ -120,7 +120,7 @@
               "const": "Read store"
             },
             "description": {
-              "const": "Read store role in the CQRS pattern."
+              "const": "Holds a query-optimized, eventually consistent copy."
             }
           },
           "required": [
@@ -144,7 +144,7 @@
               "const": "Query handler"
             },
             "description": {
-              "const": "Query handler role in the CQRS pattern."
+              "const": "Serves views without changing state."
             }
           },
           "required": [

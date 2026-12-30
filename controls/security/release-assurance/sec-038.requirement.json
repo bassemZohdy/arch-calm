@@ -3,6 +3,7 @@
   "$id": "sec-038.requirement.json",
   "title": "Security regression assurance",
   "description": "Validate applicable security controls for every significant release.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
   "type": "object",
   "allOf": [
     {

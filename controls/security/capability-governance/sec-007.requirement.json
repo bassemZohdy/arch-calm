@@ -3,6 +3,7 @@
   "$id": "sec-007.requirement.json",
   "title": "Capability allowlisting",
   "description": "Deny every service, API, tool, skill and operation unless explicitly approved.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
   "type": "object",
   "allOf": [
     {

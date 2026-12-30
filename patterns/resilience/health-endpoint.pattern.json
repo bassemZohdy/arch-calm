@@ -24,7 +24,7 @@
               "const": "Monitor"
             },
             "description": {
-              "const": "Monitor role in the Health endpoint monitoring pattern."
+              "const": "Probes the application and changes routing or requests a restart."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Application"
             },
             "description": {
-              "const": "Application role in the Health endpoint monitoring pattern."
+              "const": "Reports readiness and liveness separately without exposing diagnostics."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Dependency"
             },
             "description": {
-              "const": "Dependency role in the Health endpoint monitoring pattern."
+              "const": "Affects readiness, not liveness, when unavailable."
             }
           },
           "required": [

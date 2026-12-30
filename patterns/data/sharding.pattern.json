@@ -24,7 +24,7 @@
               "const": "Application"
             },
             "description": {
-              "const": "Application role in the Sharding pattern."
+              "const": "Supplies the partition key with every operation."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Shard router"
             },
             "description": {
-              "const": "Shard router role in the Sharding pattern."
+              "const": "Maps each key to the shard that owns it, including during rebalancing."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "database"
             },
             "name": {
-              "const": "Shard a"
+              "const": "Shard A"
             },
             "description": {
-              "const": "Shard a role in the Sharding pattern."
+              "const": "Owns one subset of the keys."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "database"
             },
             "name": {
-              "const": "Shard b"
+              "const": "Shard B"
             },
             "description": {
-              "const": "Shard b role in the Sharding pattern."
+              "const": "Owns a separate subset of the keys."
             }
           },
           "required": [

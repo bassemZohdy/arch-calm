@@ -24,7 +24,7 @@
               "const": "Application"
             },
             "description": {
-              "const": "Application role in the Anti-corruption layer pattern."
+              "const": "Uses only the local domain model."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Translator"
             },
             "description": {
-              "const": "Translator role in the Anti-corruption layer pattern."
+              "const": "Maps identifiers, units, values and errors between the two models."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "External system"
             },
             "description": {
-              "const": "External system role in the Anti-corruption layer pattern."
+              "const": "Exposes its own model, which the application does not control."
             }
           },
           "required": [

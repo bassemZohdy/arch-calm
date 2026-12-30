@@ -16,6 +16,7 @@ DOMAINS = {
     "release-assurance": "Release and supply chain assurance",
     "availability-recovery": "Availability and recovery",
     "platform-protection": "Platform access and isolation",
+    "application-assurance": "Application and vulnerability assurance",
 }
 GROUPS = ("architecture", "compliance", "performance", "operational")
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,6 +121,8 @@ def build():
     decorators = len(list((ROOT / "standards/decorators").rglob("*.standard.json")))
     patterns = len(list((ROOT / "patterns").rglob("*.pattern.json")))
     examples = len(list((ROOT / "decorators").rglob("*.decorator.json")))
+    manifest = json.loads((ROOT / "package.json").read_text())
+    cli = manifest["devDependencies"]["@finos/calm-cli"]
     for expression, replacement in (
         (r"\[\d+ patterns\]", f"[{patterns} patterns]"),
         (r"\[\d+ standards\]", f"[{components + decorators} standards]"),
@@ -127,6 +130,8 @@ def build():
          f"{components} component contracts and {decorators} decorator"),
         (r"\[\d+ controls\]", f"[{len(catalog_ids)} controls]"),
         (r"\[\d+ decorator examples\]", f"[{examples} decorator examples]"),
+        (r"calm-common-\d+\.\d+\.\d+\.tgz", f"{manifest['name']}-{manifest['version']}.tgz"),
+        (r"@finos/calm-cli@[\d.]+", f"@finos/calm-cli@{cli}"),
     ):
         front = substitute(expression, replacement, front)
     return {CONTROLS / "README.md": guide, ROOT / "README.md": front}

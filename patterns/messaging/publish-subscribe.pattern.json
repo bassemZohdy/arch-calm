@@ -24,7 +24,7 @@
               "const": "Publisher"
             },
             "description": {
-              "const": "Publisher role in the Publish-subscribe pattern."
+              "const": "Announces facts without knowing the subscribers."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Broker"
             },
             "description": {
-              "const": "Broker role in the Publish-subscribe pattern."
+              "const": "Keeps a separate delivery state for each subscription."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Subscriber a"
+              "const": "Subscriber A"
             },
             "description": {
-              "const": "Subscriber a role in the Publish-subscribe pattern."
+              "const": "Processes its own copy at its own pace."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Subscriber b"
+              "const": "Subscriber B"
             },
             "description": {
-              "const": "Subscriber b role in the Publish-subscribe pattern."
+              "const": "Processes an independent copy, unaffected by other subscribers."
             }
           },
           "required": [

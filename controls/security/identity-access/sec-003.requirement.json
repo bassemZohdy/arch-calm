@@ -3,6 +3,7 @@
   "$id": "sec-003.requirement.json",
   "title": "Delegated authorization",
   "description": "Preserve the initiating user's identity and authorization context on every delegated request.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/; NIST AC-3: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

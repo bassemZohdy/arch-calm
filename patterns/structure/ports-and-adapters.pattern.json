@@ -24,7 +24,7 @@
               "const": "Driving adapter"
             },
             "description": {
-              "const": "Driving adapter role in the Ports and adapters pattern."
+              "const": "Translates an external trigger, such as HTTP or a schedule, into an inbound port call."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Application core"
             },
             "description": {
-              "const": "Application core role in the Ports and adapters pattern."
+              "const": "Holds domain behavior and owns the port definitions; imports no concrete adapter."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Storage adapter"
             },
             "description": {
-              "const": "Storage adapter role in the Ports and adapters pattern."
+              "const": "Implements the core-owned outbound port for a specific storage technology."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Records"
             },
             "description": {
-              "const": "Records role in the Ports and adapters pattern."
+              "const": "Persists domain records through the storage adapter."
             }
           },
           "required": [

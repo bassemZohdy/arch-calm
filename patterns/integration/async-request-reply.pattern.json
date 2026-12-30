@@ -24,7 +24,7 @@
               "const": "Client"
             },
             "description": {
-              "const": "Client role in the Asynchronous request-reply pattern."
+              "const": "Submits work, then polls using the returned operation reference."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Api"
             },
             "description": {
-              "const": "Api role in the Asynchronous request-reply pattern."
+              "const": "Validates and accepts work and reports operation status."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Queue"
             },
             "description": {
-              "const": "Queue role in the Asynchronous request-reply pattern."
+              "const": "Holds accepted jobs until a worker claims them."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Worker"
             },
             "description": {
-              "const": "Worker role in the Asynchronous request-reply pattern."
+              "const": "Runs jobs and records progress and the terminal outcome."
             }
           },
           "required": [
@@ -120,7 +120,7 @@
               "const": "Status"
             },
             "description": {
-              "const": "Status role in the Asynchronous request-reply pattern."
+              "const": "Stores operation state, results and expiry."
             }
           },
           "required": [

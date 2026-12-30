@@ -24,7 +24,7 @@
               "const": "Source"
             },
             "description": {
-              "const": "Source role in the Pipes and filters pattern."
+              "const": "Supplies raw items with stable identities for reprocessing."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Validator"
             },
             "description": {
-              "const": "Validator role in the Pipes and filters pattern."
+              "const": "Accepts or rejects items and records the reason for each rejection."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Transformer"
             },
             "description": {
-              "const": "Transformer role in the Pipes and filters pattern."
+              "const": "Converts accepted items to the output format without depending on other stages."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Sink"
             },
             "description": {
-              "const": "Sink role in the Pipes and filters pattern."
+              "const": "Stores or forwards results and tolerates repeated delivery."
             }
           },
           "required": [

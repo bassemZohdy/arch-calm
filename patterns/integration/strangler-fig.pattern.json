@@ -24,7 +24,7 @@
               "const": "Client"
             },
             "description": {
-              "const": "Client role in the Strangler Fig pattern."
+              "const": "Uses the stable entry point throughout the migration."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Facade"
             },
             "description": {
-              "const": "Facade role in the Strangler Fig pattern."
+              "const": "Routes each capability to the implementation that currently owns it."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Legacy"
             },
             "description": {
-              "const": "Legacy role in the Strangler Fig pattern."
+              "const": "Serves capabilities that have not migrated yet and shrinks to retirement."
             }
           },
           "required": [
@@ -96,7 +96,7 @@
               "const": "Replacement"
             },
             "description": {
-              "const": "Replacement role in the Strangler Fig pattern."
+              "const": "Serves migrated capabilities and owns their data."
             }
           },
           "required": [

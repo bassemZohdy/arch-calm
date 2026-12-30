@@ -24,7 +24,7 @@
               "const": "Producer"
             },
             "description": {
-              "const": "Producer role in the Competing consumers pattern."
+              "const": "Submits independent work items."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Queue"
             },
             "description": {
-              "const": "Queue role in the Competing consumers pattern."
+              "const": "Gives each item to one worker at a time and redelivers unacknowledged items."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Worker a"
+              "const": "Worker A"
             },
             "description": {
-              "const": "Worker a role in the Competing consumers pattern."
+              "const": "Claims items and acknowledges them only after the effect is durable."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Worker b"
+              "const": "Worker B"
             },
             "description": {
-              "const": "Worker b role in the Competing consumers pattern."
+              "const": "Shares the same workload, adding capacity and continuity."
             }
           },
           "required": [

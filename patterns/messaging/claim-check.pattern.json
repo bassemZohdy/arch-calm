@@ -1,0 +1,239 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "claim-check.pattern.json",
+  "title": "PAT-022 Claim check",
+  "description": "Payloads are too large or sensitive to travel through the message channel.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "producer"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Producer"
+            },
+            "description": {
+              "const": "Stores the payload before sending a message that refers to it."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "payload-store"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "const": "Payload store"
+            },
+            "description": {
+              "const": "Holds payloads with access control, integrity checks and expiry."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "queue"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Queue"
+            },
+            "description": {
+              "const": "Carries small messages containing only the payload reference."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "consumer"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "const": "Consumer"
+            },
+            "description": {
+              "const": "Retrieves the payload with its own authorization, not by possession of the reference."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "producer-to-payload-store"
+            },
+            "description": {
+              "const": "Store the payload"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "producer"
+                  },
+                  "destination": {
+                    "node": "payload-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "producer-to-queue"
+            },
+            "description": {
+              "const": "Send the payload reference after the payload is durable"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "producer"
+                  },
+                  "destination": {
+                    "node": "queue"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "consumer-to-queue"
+            },
+            "description": {
+              "const": "Receive the payload reference"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "consumer"
+                  },
+                  "destination": {
+                    "node": "queue"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "consumer-to-payload-store"
+            },
+            "description": {
+              "const": "Retrieve the referenced payload"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "consumer"
+                  },
+                  "destination": {
+                    "node": "payload-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

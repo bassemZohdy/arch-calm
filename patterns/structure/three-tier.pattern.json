@@ -24,7 +24,7 @@
               "const": "Web client"
             },
             "description": {
-              "const": "Web client role in the Three-tier pattern."
+              "const": "Presents the interface and calls the application; holds no database access."
             }
           },
           "required": [
@@ -48,7 +48,7 @@
               "const": "Application"
             },
             "description": {
-              "const": "Application role in the Three-tier pattern."
+              "const": "Applies business rules and authorization and is the only caller of the records store."
             }
           },
           "required": [
@@ -72,7 +72,7 @@
               "const": "Records"
             },
             "description": {
-              "const": "Records role in the Three-tier pattern."
+              "const": "Persists business records behind the application."
             }
           },
           "required": [

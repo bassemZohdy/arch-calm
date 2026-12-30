@@ -3,6 +3,7 @@
   "$id": "cmp-004.requirement.json",
   "title": "Third-party assurance",
   "description": "Review external processors and transfers before sharing regulated data.",
+  "$comment": "NIST SA-9: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

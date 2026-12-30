@@ -3,6 +3,7 @@
   "$id": "sec-020.requirement.json",
   "title": "Content safety",
   "description": "Apply prohibited-content policy before model processing and before delivering generated output.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
   "type": "object",
   "allOf": [
     {

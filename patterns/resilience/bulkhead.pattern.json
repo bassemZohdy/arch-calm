@@ -24,7 +24,7 @@
               "const": "Caller"
             },
             "description": {
-              "const": "Caller role in the Bulkhead pattern."
+              "const": "Assigns each workload to its own pool."
             }
           },
           "required": [
@@ -45,10 +45,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Pool a"
+              "const": "Pool A"
             },
             "description": {
-              "const": "Pool a role in the Bulkhead pattern."
+              "const": "Limits concurrency toward dependency A."
             }
           },
           "required": [
@@ -69,10 +69,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Pool b"
+              "const": "Pool B"
             },
             "description": {
-              "const": "Pool b role in the Bulkhead pattern."
+              "const": "Limits concurrency toward dependency B, independent of pool A."
             }
           },
           "required": [
@@ -93,10 +93,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency a"
+              "const": "Dependency A"
             },
             "description": {
-              "const": "Dependency a role in the Bulkhead pattern."
+              "const": "Serves workload A and may stall."
             }
           },
           "required": [
@@ -117,10 +117,10 @@
               "const": "service"
             },
             "name": {
-              "const": "Dependency b"
+              "const": "Dependency B"
             },
             "description": {
-              "const": "Dependency b role in the Bulkhead pattern."
+              "const": "Serves workload B and must stay reachable when A stalls."
             }
           },
           "required": [

@@ -3,6 +3,7 @@
   "$id": "sec-037.requirement.json",
   "title": "Production change control",
   "description": "Manage behavior-changing artifacts as versioned production configuration.",
+  "$comment": "NIST CM-3: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "type": "object",
   "allOf": [
     {

@@ -72,3 +72,7 @@ Keep IDs unique and stable; never reuse a retired one.
 Increment the major version for incompatible paths, IDs or contracts, minor for compatible additions, and patch for compatible corrections. Never replace the contents of a released version.
 
 Tag the commit `v` plus the package version. The workflow checks that they match, runs both `verify` commands and keeps the tested tarball and checksum as a build artifact. Store that pair unchanged; do not repack. Before use, run `shasum -a 256 -c calm-common-<version>.tgz.sha256` beside the tarball, and only accept checksums from a trusted build. Test the new tarball before updating consumer lockfiles.
+
+## License
+
+[MIT](LICENSE). Linked third-party guidance keeps its own terms.

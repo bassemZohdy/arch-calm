@@ -1,6 +1,6 @@
 # CALM standards
 
-Standards describe the shape of information, not whether a system behaves correctly. This catalog offers ten component standards and [ten decorator standards](../decorators/README.md). They are **local, opt-in profiles** based on [FINOS Standards](https://calm.finos.org/core-concepts/standards/) and [FINOS Decorators](https://calm.finos.org/core-concepts/decorators/), not FINOS mandates. Select by applicability rather than priority. Related [controls](../README.md#control-catalog) supply the review priority and evidence checks.
+Standards describe the shape of information, not whether a system behaves correctly. This catalog offers ten component standards and [ten decorator standards](../decorators/README.md). They are **local, opt-in profiles** based on [FINOS Standards](https://calm.finos.org/core-concepts/standards/) and [FINOS Decorators](https://calm.finos.org/core-concepts/decorators/), not FINOS mandates. Select by applicability rather than priority. Related [controls](../controls/README.md) supply the review priority and evidence checks.
 
 ## Component catalog
 
@@ -36,13 +36,13 @@ Retain the pattern's role constraints. Resolve references against the containing
 
 ## Verify the examples
 
-From the repository root, after `npm ci --ignore-scripts`, with Python 3, `jsonschema` 4.18+ and `referencing`:
+From the repository root, after `npm ci --ignore-scripts` and `pip install -r scripts/requirements.txt`:
 
 ```sh
 ./node_modules/.bin/calm validate -p patterns/data/cache-aside.pattern.json -a decorators/examples/cache-aside.architecture.json --strict
-python3 standards/check_examples.py node_modules/@finos/calm-cli/dist/calm/release/1.4/meta
+npm run verify:examples
 ```
 
-For a different installation, pass the directory containing the official CALM 1.4 `core.json`, `flow.json`, `decorators.json` and their dependencies. The [example checker](check_examples.py) checks schema composition, sample payloads, required-field rejection, flow transitions, decorator target IDs and control references. It is a fixture check, not a project compliance engine. It does not verify external evidence, approvals or runtime targets.
+To use a different installation, run [the checker](../scripts/check_examples.py) directly and pass the directory containing the official CALM 1.4 `core.json`, `flow.json`, `decorators.json` and their dependencies. It checks schema composition, sample payloads, required-field rejection, flow transitions, decorator target IDs and control references. It is a fixture check, not a project compliance engine. It does not verify external evidence, approvals or runtime targets.
 
-When extending the catalog, assign a unique filename and ID, add one documented example, and rerun both checks. Keep design objectives on components and measured results in separate records.
+When extending the catalog, assign a unique filename and ID, add one documented example, run `npm run build`, and rerun both checks. Keep design objectives on components and measured results in separate records.

@@ -25,7 +25,8 @@ test('a clean consumer can install the packed catalog offline', t => {
     '--pack-destination', service], root);
   // npm 12 keys the result by package name; earlier releases return an array.
   const [pack] = Object.values(JSON.parse(output));
-  const expected = ['package.json', 'README.md', 'priorities.json'];
+  const expected = ['package.json', 'LICENSE', 'README.md', 'priorities.json',
+    'controls/README.md', 'patterns/README.md', 'standards/README.md'];
   for (const [dir, suffix] of Object.entries({
     controls: '.requirement.json', patterns: '.pattern.json', standards: '.standard.json'
   })) {
